@@ -1,332 +1,521 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a18">
-  <meta name="description" content="MARK SCIENCE — образовательная платформа по школьным и университетским дисциплинам.">
-  <title>MARK SCIENCE — пространство знаний</title>
-  <style>
-    :root{
-      color-scheme:dark;--bg:#0b1110;--panel:#111b19;--panel2:#172320;--line:#263631;
-      --text:#edf5f1;--muted:#9aada5;--green:#80d6ad;--green2:#b2f0d0;--gold:#e8c98a;
-      --danger:#ff9b9b;--radius:18px;--shadow:0 18px 55px rgba(0,0,0,.24)
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 70% -15%,#20372f 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    button,input{font:inherit}
-    button{cursor:pointer}
-    a{color:inherit;text-decoration:none}
-    .shell{min-height:100vh;display:grid;grid-template-columns:252px 1fr}
-    .sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:rgba(10,17,15,.88);backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:26px}
-    .brand{display:flex;align-items:center;gap:11px;padding:4px 8px}
-    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#b2f0d0,#3c8c69);color:#092016;display:grid;place-items:center;font-weight:900;letter-spacing:-1px}
-    .brand strong{display:block;letter-spacing:.08em;font-size:14px}
-    .brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
-    .nav-label{padding:0 10px;color:#6f857b;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
-    .nav{display:grid;gap:5px}
-    .nav button{width:100%;text-align:left;border:1px solid transparent;color:#b8c9c1;background:transparent;padding:10px 12px;border-radius:11px;display:flex;align-items:center;gap:11px}
-    .nav button:hover,.nav button.active{background:#172722;border-color:#29463a;color:var(--green2)}
-    .nav .ico{width:20px;text-align:center;font-size:16px}
-    .side-note{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--muted);font-size:12px;background:#111b19}
-    .side-note strong{color:var(--green2);display:block;margin-bottom:4px}
-    .main{min-width:0}
-    .topbar{height:74px;padding:0 clamp(18px,4vw,48px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(11,17,16,.55);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
-    .crumb{color:var(--muted);font-size:13px}
-    .top-actions{display:flex;align-items:center;gap:10px}
-    .status{border:1px solid #315543;color:var(--green2);background:#14251e;border-radius:999px;padding:6px 10px;font-size:11px}
-    .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#243a31;color:var(--green2);font-weight:800}
-    .content{max-width:1440px;margin:0 auto;padding:34px clamp(18px,4vw,48px) 70px}
-    .hero{position:relative;overflow:hidden;border:1px solid #315044;border-radius:26px;padding:clamp(25px,5vw,54px);background:linear-gradient(115deg,rgba(24,52,42,.96),rgba(17,29,26,.92));box-shadow:var(--shadow)}
-    .hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(164,231,194,.13);border-radius:50%;right:-70px;top:-115px;box-shadow:0 0 0 35px rgba(164,231,194,.035),0 0 0 75px rgba(164,231,194,.025)}
-    .eyebrow{color:var(--green);font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:800}
-    h1{font-size:clamp(32px,5vw,57px);line-height:1.04;letter-spacing:-.045em;margin:15px 0 15px;max-width:730px}
-    .hero p{color:#b7c9c0;max-width:620px;margin:0;font-size:16px}
-    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
-    .btn{border:1px solid var(--line);border-radius:11px;padding:10px 15px;background:#1a2924;color:var(--text);font-weight:700}
-    .btn.primary{background:var(--green);color:#092016;border-color:var(--green)}
-    .btn:hover{filter:brightness(1.09)}
-    .section{margin-top:38px}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:16px}
-    h2{font-size:22px;letter-spacing:-.025em;margin:0}
-    .sub{color:var(--muted);font-size:13px;margin:4px 0 0}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .card{border:1px solid var(--line);background:linear-gradient(145deg,#15211e,#101916);border-radius:var(--radius);padding:19px;min-width:0;transition:.18s}
-    .card:hover{transform:translateY(-2px);border-color:#466957}
-    .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-    .tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:#1b3329;border:1px solid #315442;border-radius:99px;padding:5px 8px}
-    .card h3{margin:15px 0 7px;font-size:17px}
-    .card p{margin:0;color:var(--muted);font-size:13px}
-    .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#b7c9c0;font-size:12px}
-    .arrow{color:var(--green2);font-size:18px}
-    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-    .search{flex:1;min-width:220px;border:1px solid var(--line);background:#111b19;border-radius:11px;padding:11px 14px;color:var(--text);outline:none}
-    .search:focus{border-color:#6ab18a;box-shadow:0 0 0 3px #80d6ad18}
-    .filter{border:1px solid var(--line);background:#111b19;color:var(--text);border-radius:11px;padding:10px 12px}
-    .page{display:none}.page.active{display:block}
-    .lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}
-    .article{border:1px solid var(--line);background:#111b19;border-radius:18px;padding:clamp(18px,3vw,30px)}
-    .article h1{font-size:34px;margin:8px 0 12px}
-    .article h2{margin:26px 0 10px;font-size:20px}
-    .article p,.article li{color:#c3d1ca}
-    .formula{padding:15px;border-radius:12px;background:#0c1512;border:1px solid #2b4137;color:var(--green2);font:15px ui-monospace,monospace;overflow:auto}
-    .callout{border-left:3px solid var(--gold);padding:10px 14px;background:#211e16;color:#e9d8b6;border-radius:0 10px 10px 0}
-    .sidebox{border:1px solid var(--line);background:#111b19;border-radius:16px;padding:17px;height:max-content}
-    .sidebox h3{margin:0 0 10px;font-size:14px}
-    .sidebox button{display:block;width:100%;text-align:left;padding:9px 0;border:0;border-bottom:1px solid #24332e;background:transparent;color:var(--muted)}
-    .sidebox button:last-child{border:0}
-    .quiz-option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#101916;color:var(--text)}
-    .quiz-option:hover{border-color:#6ab18a}
-    .feedback{margin-top:10px;color:var(--green2);font-size:13px}
-    .ai-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
-    .chat{border:1px solid var(--line);border-radius:18px;background:#111b19;min-height:540px;display:flex;flex-direction:column;overflow:hidden}
-    .chat-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-    .chat-body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:auto;max-height:460px}
-    .bubble{max-width:88%;padding:12px 14px;border-radius:14px;background:#1b2924;color:#dce9e2;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-    .bubble.user{align-self:flex-end;background:#244b39;color:#eafff2}
-    .bubble.system{align-self:flex-start}
-    .chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line)}
-    .chat-form input{flex:1;min-width:0}
-    .ai-info{border:1px solid var(--line);background:#111b19;border-radius:16px;padding:18px;height:max-content}
-    .ai-info p,.muted{color:var(--muted);font-size:13px}
-    .empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
-    footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:#75877e;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    .mobile-menu{display:none}
-    @media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-layout,.ai-wrap{grid-template-columns:1fr}.sidebox{display:none}}
-    @media(max-width:760px){
-      .shell{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;left:-270px;width:252px;transition:left .2s;box-shadow:var(--shadow)}.sidebar.open{left:0}
-      .mobile-menu{display:inline-flex}.topbar{height:64px}.status{display:none}.content{padding-top:22px}.grid{grid-template-columns:1fr}
-      .hero{border-radius:18px}.hero:after{right:-220px}.chat{min-height:480px}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07130f">
+<meta name="description" content="MARK SCIENCE — учебная платформа по школьным предметам.">
+<title>MARK SCIENCE — учись системно</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#07130f;
+  --panel:#0d2019;
+  --panel2:#102820;
+  --line:#1d4434;
+  --text:#e9f5ee;
+  --muted:#9bb7a7;
+  --green:#57d68d;
+  --lime:#b5f27a;
+  --red:#ff8b8b;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 80% -10%,#174b35 0,transparent 42%),var(--bg);
+  color:var(--text);
+  font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;
+}
+button,input { font:inherit; }
+button { cursor:pointer; }
+.wrap { max-width:1180px; margin:auto; padding:0 22px; }
+header {
+  position:sticky; top:0; z-index:5;
+  background:#07130fee;
+  border-bottom:1px solid var(--line);
+}
+.bar {
+  min-height:76px; display:flex; align-items:center;
+  justify-content:space-between; gap:20px;
+}
+.brand { font-weight:900; letter-spacing:.08em; font-size:19px; }
+.brand span { color:var(--green); }
+nav { display:flex; gap:8px; flex-wrap:wrap; }
+nav button,.ghost {
+  background:transparent; color:var(--muted);
+  border:1px solid transparent; padding:9px 13px;
+  border-radius:12px;
+}
+nav button.active,nav button:hover,.ghost:hover {
+  color:var(--text); background:var(--panel2); border-color:var(--line);
+}
+.primary {
+  background:linear-gradient(135deg,var(--green),var(--lime));
+  color:#082015; border:0; border-radius:12px;
+  padding:11px 17px; font-weight:800;
+}
+.primary:hover { filter:brightness(1.07); }
+main { padding:36px 0 70px; }
+.hero {
+  padding:48px 0 38px; display:grid;
+  grid-template-columns:1.35fr .65fr; gap:30px; align-items:center;
+}
+.eyebrow {
+  color:var(--green); font-weight:800;
+  text-transform:uppercase; letter-spacing:.15em; font-size:12px;
+}
+.hero h1 {
+  font-size:clamp(38px,6vw,66px); line-height:1.03;
+  letter-spacing:-.045em; margin:14px 0;
+}
+.hero p { color:var(--muted); max-width:650px; font-size:18px; }
+.hero-card,.card,.panel {
+  background:linear-gradient(145deg,#10271e,#0b1c16);
+  border:1px solid var(--line); border-radius:20px;
+  box-shadow:0 18px 50px #0005;
+}
+.hero-card { padding:24px; }
+.stat {
+  display:flex; justify-content:space-between;
+  padding:13px 0; border-bottom:1px solid var(--line);
+}
+.stat:last-child { border:0; }
+.stat strong { color:var(--lime); }
+.section-head {
+  display:flex; align-items:end; justify-content:space-between;
+  gap:15px; margin:30px 0 16px;
+}
+.section-head h2 { margin:0; font-size:27px; }
+.muted { color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.card { padding:19px; min-height:180px; transition:.18s; }
+.card:hover { transform:translateY(-3px); border-color:#397653; }
+.subject-icon { font-size:27px; }
+.card h3 { margin:8px 0 3px; }
+.card p { margin:0 0 15px; color:var(--muted); font-size:14px; }
+.card button {
+  color:var(--green); background:none; border:0;
+  padding:0; font-weight:800;
+}
+.toolbar { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0; }
+.toolbar input {
+  background:#071711; color:var(--text);
+  border:1px solid var(--line); border-radius:11px;
+  padding:11px 13px; min-width:190px;
+}
+.layout { display:grid; grid-template-columns:260px 1fr; gap:18px; }
+.panel { padding:20px; }
+.side-list { display:grid; gap:7px; }
+.side-list button {
+  background:transparent; border:1px solid transparent;
+  color:var(--muted); text-align:left; padding:10px; border-radius:10px;
+}
+.side-list button.active,.side-list button:hover {
+  background:var(--panel2); border-color:var(--line); color:var(--text);
+}
+.lesson h2,.panel h2 { margin-top:0; }
+.lesson p { color:#c6d9cd; }
+.lesson-block {
+  background:#091912; border:1px solid var(--line);
+  border-radius:13px; padding:16px; margin:14px 0;
+}
+.quiz-option {
+  display:block; width:100%; text-align:left;
+  background:#091912; color:var(--text);
+  border:1px solid var(--line); padding:13px;
+  border-radius:11px; margin:9px 0;
+}
+.quiz-option:hover,.quiz-option.chosen { border-color:var(--green); background:#123222; }
+.feedback { padding:12px; border-radius:10px; margin-top:12px; }
+.good { background:#123c28; color:#b8f5c9; }
+.bad { background:#422020; color:#ffd0d0; }
+.progress-track {
+  height:9px; background:#1a3328;
+  border-radius:99px; overflow:hidden;
+}
+.progress-track span {
+  display:block; height:100%;
+  background:linear-gradient(90deg,var(--green),var(--lime));
+}
+.empty { padding:30px; text-align:center; color:var(--muted); }
+footer {
+  border-top:1px solid var(--line);
+  padding:25px 0; color:var(--muted); font-size:13px;
+}
+@media(max-width:850px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .hero { grid-template-columns:1fr; }
+  .layout { grid-template-columns:1fr; }
+  .bar { align-items:flex-start; flex-direction:column; padding:12px 0; }
+}
+@media(max-width:520px) {
+  .wrap { padding:0 15px; }
+  .grid { grid-template-columns:1fr; }
+  .hero { padding-top:25px; }
+  .hero h1 { font-size:42px; }
+  .section-head { align-items:flex-start; flex-direction:column; }
+}
+</style>
 </head>
 <body>
-<div class="shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#" data-page="home">
-      <span class="brand-mark">MS</span><span><strong>MARK SCIENCE</strong><small>пространство знаний</small></span>
-    </a>
-    <div>
-      <div class="nav-label">Обучение</div>
-      <nav class="nav">
-        <button class="active" data-page="home"><span class="ico">⌂</span>Главная</button>
-        <button data-page="school"><span class="ico">▦</span>Школа · 1–11 классы</button>
-        <button data-page="university"><span class="ico">⌂</span>Университет · 1–4 курсы</button>
-        <button data-page="practice"><span class="ico">✓</span>Практика</button>
-      </nav>
-    </div>
-    <div>
-      <div class="nav-label">Инструменты</div>
-      <nav class="nav">
-        <button data-page="ai"><span class="ico">✳</span>MARK AI</button>
-        <button data-page="about"><span class="ico">ⓘ</span>О проекте</button>
-      </nav>
-    </div>
-    <div class="side-note"><strong>Учись осмысленно</strong>Материалы проекта развиваются. Проверяй определения и решения по надёжным учебным источникам.</div>
-  </aside>
+<header>
+  <div class="wrap bar">
+    <div class="brand">MARK <span>SCIENCE</span></div>
+    <nav id="nav">
+      <button data-page="home" class="active">Главная</button>
+      <button data-page="school">Предметы</button>
+      <button data-page="practice">Практика</button>
+      <button data-page="progress">Прогресс</button>
+      <button data-page="about">О платформе</button>
+    </nav>
+  </div>
+</header>
 
-  <main class="main">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:12px">
-        <button class="btn mobile-menu" id="menuBtn" aria-label="Открыть меню">☰</button>
-        <div class="crumb" id="breadcrumb">Главная / Обзор</div>
-      </div>
-      <div class="top-actions"><span class="status">● Учебная версия</span><span class="avatar" aria-label="Гостевой режим">Г</span></div>
-    </header>
+<main class="wrap"><div id="app"></div></main>
 
-    <div class="content">
-      <section class="page active" id="page-home">
-        <div class="hero">
-          <div class="eyebrow">Наука · Образование · Практика</div>
-          <h1>Знания, которые помогают <span style="color:var(--green2)">понимать мир.</span></h1>
-          <p>MARK SCIENCE — пространство для системного изучения школьных и университетских дисциплин: от первых понятий до углублённой теории.</p>
-          <div class="hero-actions">
-            <button class="btn primary" data-page="school">Начать обучение →</button>
-            <button class="btn" data-page="ai">Открыть MARK AI</button>
-          </div>
-        </div>
+<footer>
+  <div class="wrap">MARK SCIENCE · Прогресс хранится только в этом браузере.</div>
+</footer>
 
-        <section class="section">
-          <div class="section-head"><div><h2>Направления обучения</h2><p class="sub">Выбери уровень, с которого хочешь начать.</p></div></div>
-          <div class="grid">
-            <article class="card"><div class="card-top"><span class="tag">1–11 классы</span><span>01</span></div><h3>Школьная программа</h3><p>Базовые и углублённые темы, объяснения, примеры и упражнения.</p><div class="card-foot"><span>11 уровней</span><button class="btn" data-page="school">Открыть →</button></div></article>
-            <article class="card"><div class="card-top"><span class="tag">1–4 курсы</span><span>02</span></div><h3>Университет</h3><p>Фундаментальные дисциплины и последовательные учебные модули.</p><div class="card-foot"><span>4 уровня</span><button class="btn" data-page="university">Открыть →</button></div></article>
-            <article class="card"><div class="card-top"><span class="tag">Практика</span><span>03</span></div><h3>Проверка знаний</h3><p>Небольшие задания для закрепления изученного материала.</p><div class="card-foot"><span>С обратной связью</span><button class="btn" data-page="practice">Тренироваться →</button></div></article>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-head"><div><h2>Популярные предметы</h2><p class="sub">Демонстрационные карточки каталога.</p></div></div>
-          <div class="grid" id="featuredGrid"></div>
-        </section>
-      </section>
-
-      <section class="page" id="page-school">
-        <div class="eyebrow">Каталог / Школа</div><h1 style="font-size:38px;margin:9px 0">Школьное обучение</h1>
-        <p class="sub">Выбери класс и предмет. Сейчас доступны демонстрационные материалы; программу будем наполнять и проверять постепенно.</p>
-        <div class="toolbar"><input class="search" id="schoolSearch" type="search" placeholder="Поиск по предметам и темам…" aria-label="Поиск по школьным предметам"></div>
-        <div class="grid" id="schoolGrid"></div>
-      </section>
-
-      <section class="page" id="page-university">
-        <div class="eyebrow">Каталог / Университет</div><h1 style="font-size:38px;margin:9px 0">Университетские курсы</h1>
-        <p class="sub">Структура для будущих курсов бакалавриата. Это каркас, а не заявление о наличии полного университетского курса.</p>
-        <div class="grid" id="universityGrid"></div>
-      </section>
-
-      <section class="page" id="page-practice">
-        <div class="eyebrow">Тренировка</div><h1 style="font-size:38px;margin:9px 0">Проверь понимание</h1>
-        <p class="sub">Пример вопроса по химии. Ответ выбирается на странице; результат не сохраняется на сервере.</p>
-        <article class="article" style="max-width:760px;margin-top:20px">
-          <span class="tag">Химия · 8 класс · Демоверсия</span>
-          <h2>Что называют оксидом?</h2>
-          <p>Выбери наиболее точное определение.</p>
-          <div id="quizOptions">
-            <button class="quiz-option" data-correct="false">Соединение двух металлов.</button>
-            <button class="quiz-option" data-correct="true">Бинарное соединение элемента с кислородом, в котором кислород обычно имеет степень окисления −2.</button>
-            <button class="quiz-option" data-correct="false">Любое вещество, содержащее атомы кислорода.</button>
-          </div>
-          <div class="feedback" id="quizFeedback" aria-live="polite"></div>
-        </article>
-      </section>
-
-      <section class="page" id="page-lesson">
-        <div class="eyebrow">Школа / Химия / 8 класс</div>
-        <div class="lesson-layout" style="margin-top:10px">
-          <article class="article">
-            <span class="tag">Демонстрационный урок</span>
-            <h1>Оксиды: определение и классификация</h1>
-            <p class="sub">Уровень: 8 класс · Время изучения: 15–20 минут</p>
-            <h2>1. Определение</h2>
-            <p><b>Оксиды</b> — это сложные вещества, состоящие из двух химических элементов, один из которых — кислород. В обычных оксидах кислород имеет степень окисления −2.</p>
-            <div class="formula">Примеры: MgO, CO₂, Al₂O₃, Fe₂O₃</div>
-            <h2>2. Основные группы оксидов</h2>
-            <ul>
-              <li><b>Основные:</b> например, CaO и CuO.</li>
-              <li><b>Кислотные:</b> например, SO₃ и CO₂.</li>
-              <li><b>Амфотерные:</b> например, Al₂O₃ и ZnO.</li>
-              <li><b>Несолеобразующие:</b> например, CO и NO.</li>
-            </ul>
-            <div class="callout">Важно: классификация зависит от химических свойств вещества. Не следует определять тип оксида только по наличию металла или неметалла.</div>
-            <h2>3. Пример реакции</h2>
-            <p>Основный оксид меди(II) реагирует с серной кислотой с образованием соли и воды:</p>
-            <div class="formula">CuO + H₂SO₄ → CuSO₄ + H₂O</div>
-            <h2>4. Проверь себя</h2>
-            <p>Почему Al₂O₃ относят к амфотерным оксидам? Подумай, с какими типами веществ он может взаимодействовать.</p>
-            <button class="btn primary" data-page="practice">Перейти к практике →</button>
-          </article>
-          <aside class="sidebox"><h3>Содержание урока</h3><button>Определение</button><button>Классификация</button><button>Пример реакции</button><button data-page="practice">Проверка знаний</button><p class="muted">Это один пример учебного материала. Перед публикацией большого курса каждый урок необходимо проверить по учебным источникам.</p></aside>
-        </div>
-      </section>
-
-      <section class="page" id="page-ai">
-        <div class="eyebrow">Встроенный помощник</div><h1 style="font-size:38px;margin:9px 0">MARK AI</h1>
-        <p class="sub">Учебный помощник, который объясняет материал, помогает разбирать задачи и проверять понимание.</p>
-        <div class="ai-wrap" style="margin-top:20px">
-          <section class="chat">
-            <div class="chat-head"><div><b>MARK AI · Репетитор</b><div class="muted">Отвечает на русском языке</div></div><span class="tag" id="aiStatus">Не подключён</span></div>
-            <div class="chat-body" id="chatBody" aria-live="polite">
-              <div class="bubble system">Привет! Я MARK AI. Могу объяснить тему простыми словами, разобрать пример и предложить тренировочное задание. Для настоящих ответов ИИ нужно подключить защищённый сервер.</div>
-            </div>
-            <form class="chat-form" id="chatForm">
-              <input class="search" id="chatInput" maxlength="1500" placeholder="Например: объясни, что такое амфотерность…" aria-label="Сообщение MARK AI" autocomplete="off">
-              <button class="btn primary" type="submit">Отправить</button>
-            </form>
-          </section>
-          <aside class="ai-info">
-            <h3 style="margin-top:0">Как задавать вопросы</h3>
-            <p>Лучше указывать класс, предмет и тему. Например: «Я учусь в 8 классе. Объясни амфотерные оксиды и приведи два уравнения реакций».</p>
-            <div class="callout">Не отправляй ИИ пароли, адрес, телефон, документы или другие личные данные.</div>
-            <h3 style="margin-top:20px">Режимы помощника</h3>
-            <p>• Объяснить тему<br>• Разобрать задачу<br>• Проверить ответ<br>• Подготовить тренировку</p>
-            <p id="endpointHint" class="muted">Для подключения позже укажем адрес Cloudflare Worker в файле app.js.</p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="page" id="page-about">
-        <div class="eyebrow">О проекте</div><h1 style="font-size:38px;margin:9px 0">Зачем создан MARK SCIENCE</h1>
-        <article class="article" style="max-width:850px;margin-top:20px">
-          <p>MARK SCIENCE задуман как структурированная образовательная платформа для последовательного изучения наук и школьных дисциплин.</p>
-          <h2>Принципы проекта</h2>
-          <ul><li>Понятные объяснения с учётом уровня обучения.</li><li>Математические записи и научные термины без искажений.</li><li>Примеры и упражнения с разбором ошибок.</li><li>Ссылки на надёжные учебники, университетские материалы и первоисточники.</li><li>Честное обозначение того, что ещё не проверено или не опубликовано.</li></ul>
-          <div class="callout">Текущая версия — стартовый прототип. В ней нет регистрации, базы данных, сохранения прогресса и полного набора учебных курсов. Эти возможности будем добавлять отдельными проверяемыми этапами.</div>
-        </article>
-      </section>
-
-      <footer><span>© <span id="year"></span> MARK SCIENCE · Учебный проект</span><span>Русский интерфейс · Версия 0.1 · Демонстрационные материалы</span></footer>
-    </div>
-  </main>
-</div>
 <script>
-  // ВСТАВЬ СЮДА адрес своего опубликованного Cloudflare Worker ПОСЛЕ его настройки.
-  // Пока строка пустая — интерфейс работает в демонстрационном режиме.
-  const AI_ENDPOINT = "";
+"use strict";
 
-  const subjects = [
-    {name:"Математика",desc:"Числа, алгебра, геометрия, функции и математический анализ.",icon:"∑",level:"Школа"},
-    {name:"Физика",desc:"Механика, тепловые явления, электричество и оптика.",icon:"⌁",level:"Школа"},
-    {name:"Химия",desc:"Вещества, реакции, строение атома и закономерности химии.",icon:"⚗",level:"Школа"},
-    {name:"Биология",desc:"Клетка, организмы, генетика, эволюция и экология.",icon:"❋",level:"Школа"},
-    {name:"Информатика",desc:"Алгоритмы, данные, программирование и цифровая грамотность.",icon:"⌘",level:"Школа"},
-    {name:"География",desc:"Земля, природные системы, население и хозяйство.",icon:"◎",level:"Школа"},
-    {name:"История",desc:"Исторические эпохи, источники и причинно-следственные связи.",icon:"◷",level:"Школа"},
-    {name:"Английский язык",desc:"Грамматика, лексика, чтение, письмо и разговорная практика.",icon:"A",level:"Школа"}
-  ];
-  const $ = (s)=>document.querySelector(s);
-  const pages = ["home","school","university","practice","ai","about","lesson"];
-  function showPage(name){
-    pages.forEach(p=>$("#page-"+p)?.classList.toggle("active",p===name));
-    document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
-    const labels={home:"Главная / Обзор",school:"Обучение / Школа",university:"Обучение / Университет",practice:"Практика",ai:"Инструменты / MARK AI",about:"О проекте",lesson:"Урок / Оксиды"};
-    $("#breadcrumb").textContent=labels[name]||"MARK SCIENCE";
-    $("#sidebar").classList.remove("open");
-    window.scrollTo({top:0,behavior:"smooth"});
+const subjects = [
+{
+ id:"math",name:"Математика",icon:"∑",
+ desc:"Алгебра, геометрия и логика",
+ lessons:[
+  ["Линейные уравнения","Линейное уравнение содержит неизвестное в первой степени. Например, 3x + 5 = 17. Чтобы найти x, выполняем одинаковые обратные действия с обеими частями.","3x + 5 = 17 → 3x = 12 → x = 4."],
+  ["Функция y = kx + b","График линейной функции — прямая. Число k задаёт наклон, а b — точку пересечения с осью y.","Для y = 2x − 1 при x = 0 получаем y = −1."],
+  ["Площадь треугольника","Площадь треугольника равна половине произведения основания на высоту, проведённую к этому основанию.","S = ah / 2. При a = 8 и h = 5 площадь равна 20."]
+ ]
+},
+{
+ id:"physics",name:"Физика",icon:"⚛",
+ desc:"Законы природы и эксперименты",
+ lessons:[
+  ["Физические величины","Физическая величина — свойство тела или явления, которое можно измерить. У каждой величины есть единица измерения.","Путь измеряют в метрах, время — в секундах, массу — в килограммах."],
+  ["Плотность","Плотность показывает, какая масса приходится на единицу объёма вещества.","ρ = m / V. Если масса 200 г, а объём 100 см³, плотность 2 г/см³."],
+  ["Тепловые явления","При нагревании частицы вещества в среднем движутся быстрее. Теплопередача бывает теплопроводностью, конвекцией и излучением.","Металлическая ложка в горячем чае нагревается главным образом из-за теплопроводности."]
+ ]
+},
+{
+ id:"chem",name:"Химия",icon:"⚗",
+ desc:"Вещества, реакции и строение материи",
+ lessons:[
+  ["Вещества и смеси","Чистое вещество имеет постоянный состав и свойства. Смесь состоит из нескольких веществ, которые сохраняют свои свойства.","Воздух — смесь газов; дистиллированная вода — чистое вещество."],
+  ["Оксиды","Оксиды — сложные вещества из двух элементов, один из которых кислород со степенью окисления −2.","CaO — основный оксид, CO₂ — кислотный оксид, Al₂O₃ — амфотерный."],
+  ["Химические реакции","При химической реакции исходные вещества превращаются в другие. Атомы не исчезают и не возникают, поэтому уравнения уравнивают коэффициентами.","2H₂ + O₂ → 2H₂O. Число атомов каждого элемента слева и справа одинаково."]
+ ]
+},
+{
+ id:"bio",name:"Биология",icon:"⌬",
+ desc:"Живые системы от клетки до экосистемы",
+ lessons:[
+  ["Клетка","Клетка — основная структурная и функциональная единица живых организмов. У эукариот наследственный материал находится в ядре.","Мембрана отделяет клетку от среды, цитоплазма заполняет её внутреннее пространство."],
+  ["Фотосинтез","При фотосинтезе растения используют энергию света, чтобы образовывать органические вещества из углекислого газа и воды.","6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (на свету)."],
+  ["Ткани животных","Ткань — группа клеток и межклеточного вещества, сходных по строению и выполняющих общую функцию.","Основные типы: эпителиальная, соединительная, мышечная и нервная."]
+ ]
+},
+{
+ id:"info",name:"Информатика",icon:"⌘",
+ desc:"Алгоритмы, данные и программирование",
+ lessons:[
+  ["Алгоритм","Алгоритм — конечная последовательность понятных исполнителю команд для решения задачи.","Свойства алгоритма: определённость, конечность, результативность и массовость."],
+  ["Переменные","Переменная — именованная область памяти, в которой хранится значение. Значение переменной может изменяться.","В Python: age = 14 присваивает переменной age целое число 14."],
+  ["Условия","Условная конструкция позволяет выполнить разные действия в зависимости от истинности условия.","if temperature > 20: print('Тепло')"]
+ ]
+},
+{
+ id:"geo",name:"География",icon:"◎",
+ desc:"Земля, карты, климат и население",
+ lessons:[
+  ["Масштаб карты","Масштаб показывает, во сколько раз расстояние на карте меньше соответствующего расстояния на местности.","Масштаб 1:100 000 означает, что 1 см на карте соответствует 1 км на местности."],
+  ["Атмосфера","Атмосфера — газовая оболочка Земли. Она защищает планету и участвует в формировании погоды и климата.","Основная часть атмосферного воздуха — азот и кислород."],
+  ["Погода и климат","Погода — состояние атмосферы в определённом месте и в определённое время. Климат — многолетний режим погоды.","Погодные условия могут быстро меняться, климатические характеристики изучают за длительные периоды."]
+ ]
+},
+{
+ id:"history",name:"История",icon:"⌛",
+ desc:"События, эпохи и исторические источники",
+ lessons:[
+  ["Исторические источники","Исторические источники — всё, что помогает изучать прошлое: документы, предметы, здания, изображения и устные свидетельства.","Источник нужно оценивать с учётом времени создания, автора и цели."],
+  ["Хронология","Хронология — последовательность исторических событий во времени.","Для определения длительности периода вычитают год начала из года окончания, учитывая особенности датировки."],
+  ["Причины и последствия","Историческое событие обычно имеет несколько причин и приводит к непосредственным и долгосрочным последствиям.","Важно отличать повод от более глубоких причин события."]
+ ]
+},
+{
+ id:"english",name:"Английский",icon:"A↗",
+ desc:"Грамматика, словарь и чтение",
+ lessons:[
+  ["Present Simple","Present Simple используют для привычек, регулярных действий и фактов. С he/she/it к смысловому глаголу обычно добавляют -s.","I play football. She plays football. В вопросе: Does she play?"],
+  ["Past Simple","Past Simple описывает завершённые действия в прошлом. Правильные глаголы обычно получают окончание -ed, неправильные имеют особую форму.","I watched a film yesterday. He went home."],
+  ["There is / There are","There is используют с единственным числом, there are — с множественным.","There is a book on the desk. There are two books."]
+ ]
+}
+];
+
+const questions = [
+ {s:"math",q:"Реши уравнение: 4x + 7 = 23.",a:["x = 4","x = 5","x = 6","x = 7"],c:0,e:"4x = 23 − 7 = 16, поэтому x = 4."},
+ {s:"math",q:"Чему равна площадь треугольника с основанием 10 см и высотой 6 см?",a:["16 см²","30 см²","60 см²","120 см²"],c:1,e:"S = ah/2 = 10·6/2 = 30 см²."},
+ {s:"physics",q:"В каких единицах СИ измеряется плотность?",a:["кг","м³","кг/м³","Н"],c:2,e:"Единица плотности в СИ — килограмм на кубический метр."},
+ {s:"physics",q:"Какой способ теплопередачи возможен в вакууме?",a:["Теплопроводность","Конвекция","Излучение","Все три"],c:2,e:"Излучение может распространяться без материальной среды."},
+ {s:"chem",q:"Какой из перечисленных оксидов кислотный?",a:["Na₂O","CaO","SO₃","MgO"],c:2,e:"SO₃ — кислотный оксид, соответствующий серной кислоте."},
+ {s:"chem",q:"Расставь коэффициенты: H₂ + O₂ → H₂O. Какой набор верен?",a:["1, 1, 1","2, 1, 2","1, 2, 1","2, 2, 1"],c:1,e:"2H₂ + O₂ → 2H₂O."},
+ {s:"bio",q:"Какая структура клетки содержит основную часть наследственной информации у эукариот?",a:["Ядро","Клеточная стенка","Вакуоль","Рибосома"],c:0,e:"У эукариот основная часть ДНК находится в ядре."},
+ {s:"bio",q:"Какой газ выделяется при фотосинтезе?",a:["Азот","Кислород","Углекислый газ","Водород"],c:1,e:"При фотосинтезе выделяется кислород."},
+ {s:"info",q:"Что такое алгоритм?",a:["Язык разметки","Конечная последовательность команд","Устройство компьютера","Тип файла"],c:1,e:"Алгоритм — конечная последовательность понятных команд для решения задачи."},
+ {s:"geo",q:"Масштаб 1:50 000. Сколько метров на местности соответствуют 2 см на карте?",a:["100 м","500 м","1000 м","10 000 м"],c:2,e:"2 см × 50 000 = 100 000 см = 1000 м."},
+ {s:"history",q:"Что из перечисленного является письменным историческим источником?",a:["Керамический горшок","Летопись","Каменный топор","Монета без надписи"],c:1,e:"Летопись — письменный источник."},
+ {s:"english",q:"Выбери правильный вариант: She ___ to school every day.",a:["go","goes","going","went"],c:1,e:"В Present Simple с he/she/it к глаголу обычно добавляют -s."}
+];
+
+const KEY = "markScienceProgressV1";
+let progress;
+try {
+  progress = JSON.parse(localStorage.getItem(KEY)) || {done:[],best:0,attempts:0};
+} catch {
+  progress = {done:[],best:0,attempts:0};
+}
+let page="home", currentSubject="math", currentLesson=0;
+let quizIndex=0, selected=null, answers=[];
+
+function save() {
+  try { localStorage.setItem(KEY,JSON.stringify(progress)); }
+  catch { alert("Браузер не разрешил сохранить прогресс."); }
+}
+function subject(id) { return subjects.find(s=>s.id===id); }
+function lessonKey(s,i) { return s+":"+i; }
+
+function setPage(p) {
+  page=p;
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function subjectGrid(list) {
+  if(!list.length) return '<div class="empty">Ничего не найдено.</div>';
+  return `<div class="grid">${list.map(s=>`
+    <article class="card">
+      <div class="subject-icon">${s.icon}</div>
+      <h3>${s.name}</h3>
+      <p>${s.desc}</p>
+      <button data-subject="${s.id}">Открыть уроки →</button>
+    </article>`).join("")}</div>`;
+}
+
+function render() {
+  const app=document.getElementById("app");
+
+  if(page==="home") {
+    app.innerHTML=`
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Учись. Проверяй. Расти.</div>
+          <h1>Наука начинается<br>с <span style="color:var(--green)">любопытства.</span></h1>
+          <p>Твоя учебная среда для системной подготовки: понятные объяснения, практика с проверкой и сохранение личного прогресса.</p>
+          <button class="primary" data-page="school">Открыть предметы →</button>
+        </div>
+        <div class="hero-card">
+          <div class="eyebrow">ТВОЙ ПРОГРЕСС</div>
+          <div class="stat"><span>Изучено уроков</span><strong>${progress.done.length}</strong></div>
+          <div class="stat"><span>Лучший результат</span><strong>${progress.best}%</strong></div>
+          <div class="stat"><span>Попыток практики</span><strong>${progress.attempts}</strong></div>
+          <p class="muted" style="font-size:13px">Данные сохраняются в браузере на этом устройстве.</p>
+        </div>
+      </section>
+      <div class="section-head"><h2>Выбери направление</h2><span class="muted">8 школьных предметов</span></div>
+      ${subjectGrid(subjects.slice(0,4))}
+      <div style="margin-top:15px"><button class="ghost" data-page="school">Все предметы →</button></div>`;
   }
-  document.addEventListener("click",e=>{
-    const target=e.target.closest("[data-page]");
-    if(target){e.preventDefault();showPage(target.dataset.page);}
-  });
-  $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-  function subjectCard(s){
-    return `<article class="card"><div class="card-top"><span class="tag">${s.level}</span><span style="font-size:23px;color:var(--green2)">${s.icon}</span></div><h3>${s.name}</h3><p>${s.desc}</p><div class="card-foot"><span>Каталог развивается</span><button class="btn" data-page="${s.name==="Химия"?"lesson":"school"}">Открыть →</button></div></article>`;
+
+  else if(page==="school") {
+    app.innerHTML=`
+      <div class="section-head"><div><div class="eyebrow">Каталог</div><h2>Школьные предметы</h2><div class="muted">Выбери предмет, чтобы открыть уроки.</div></div></div>
+      <div class="toolbar"><input id="search" placeholder="Поиск предмета..." aria-label="Поиск предмета"></div>
+      <div id="subjectGrid">${subjectGrid(subjects)}</div>`;
+    document.getElementById("search").addEventListener("input",e=>{
+      const q=e.target.value.toLowerCase();
+      document.getElementById("subjectGrid").innerHTML=subjectGrid(
+        subjects.filter(s=>(s.name+" "+s.desc).toLowerCase().includes(q))
+      );
+    });
   }
-  $("#featuredGrid").innerHTML=subjects.slice(0,3).map(subjectCard).join("");
-  const schoolGrid=$("#schoolGrid");
-  function renderSchool(filter=""){
-    const f=filter.toLocaleLowerCase("ru");
-    const filtered=subjects.filter(s=>(s.name+" "+s.desc).toLocaleLowerCase("ru").includes(f));
-    schoolGrid.innerHTML=filtered.length?filtered.map(subjectCard).join(""):`<div class="empty">Ничего не найдено. Попробуй изменить запрос.</div>`;
+
+  else if(page==="subject") {
+    const s=subject(currentSubject);
+    app.innerHTML=`
+      <div class="section-head">
+        <div><div class="eyebrow">${s.icon} ${s.name}</div><h2>${s.name}</h2><div class="muted">${s.desc}</div></div>
+        <button class="ghost" data-page="school">← Все предметы</button>
+      </div>
+      <div class="layout">
+        <aside class="panel">
+          <h3>Уроки</h3>
+          <div class="side-list">${s.lessons.map((l,i)=>`
+            <button data-lesson="${i}" class="${i===currentLesson?"active":""}">
+              ${i+1}. ${l[0]} ${progress.done.includes(lessonKey(s.id,i))?"✓":""}
+            </button>`).join("")}</div>
+        </aside>
+        <article class="panel lesson">
+          <div class="eyebrow">УРОК ${currentLesson+1} ИЗ ${s.lessons.length}</div>
+          <h2>${s.lessons[currentLesson][0]}</h2>
+          <p>${s.lessons[currentLesson][1]}</p>
+          <div class="lesson-block"><strong>Пример / главное</strong><p>${s.lessons[currentLesson][2]}</p></div>
+          <button class="primary" data-complete="${currentLesson}">Отметить как изученное ✓</button>
+          <button class="ghost" data-next>Следующий урок →</button>
+        </article>
+      </div>`;
   }
-  renderSchool();
-  $("#schoolSearch").addEventListener("input",e=>renderSchool(e.target.value));
-  const uni=["Математический анализ","Линейная алгебра","Общая физика","Общая и неорганическая химия","Биология клетки","Основы программирования","Теория вероятностей","Академическое письмо"];
-  $("#universityGrid").innerHTML=uni.map((n,i)=>`<article class="card"><div class="card-top"><span class="tag">Университет · ${i<2?"1 курс":"Учебный модуль"}</span><span>${String(i+1).padStart(2,"0")}</span></div><h3>${n}</h3><p>Здесь будет программа курса, требования, конспекты, доказательства, задачи и список литературы.</p><div class="card-foot"><span>В разработке</span><span class="arrow">↗</span></div></article>`).join("");
-  $("#quizOptions").addEventListener("click",e=>{
-    const b=e.target.closest("button[data-correct]");if(!b)return;
-    $("#quizFeedback").textContent=b.dataset.correct==="true"?"Верно. Оксиды — бинарные соединения кислорода с другим элементом.":"Не совсем. Вспомни: оксид состоит из двух элементов, один из которых — кислород.";
-    $("#quizFeedback").style.color=b.dataset.correct==="true"?"var(--green2)":"var(--gold)";
-  });
-  $("#year").textContent=new Date().getFullYear();
-  function addBubble(text,who){
-    const div=document.createElement("div");div.className="bubble "+who;div.textContent=text;$("#chatBody").appendChild(div);$("#chatBody").scrollTop=$("#chatBody").scrollHeight;
+
+  else if(page==="practice") {
+    const q=questions[quizIndex];
+    app.innerHTML=`
+      <div class="section-head">
+        <div><div class="eyebrow">Тренировка</div><h2>Практика</h2>
+        <div class="muted">Вопрос ${quizIndex+1} из ${questions.length} · ${subject(q.s).name}</div></div>
+        <button class="ghost" data-restart>Начать заново</button>
+      </div>
+      <div class="panel" style="max-width:780px;margin:auto">
+        <div class="progress-track"><span style="width:${quizIndex/questions.length*100}%"></span></div>
+        <h2 style="margin-top:20px">${q.q}</h2>
+        ${q.a.map((a,i)=>`<button class="quiz-option ${selected===i?"chosen":""}" data-answer="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}
+        <div id="feedback"></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px">
+          <button class="ghost" data-prev ${quizIndex===0?"disabled":""}>← Назад</button>
+          <button class="primary" data-check>Проверить ответ</button>
+          <button class="ghost" data-nextq>Далее →</button>
+        </div>
+      </div>`;
   }
-  $("#chatForm").addEventListener("submit",async e=>{
-    e.preventDefault();const input=$("#chatInput");const message=input.value.trim();if(!message)return;
-    addBubble(message,"user");input.value="";
-    if(!AI_ENDPOINT){
-      addBubble("Демонстрационный режим: настоящий ИИ пока не подключён. Следующий этап — создать Cloudflare Worker, сохранить API-ключ в разделе Secrets и указать адрес Worker в app.js. Не вставляй API-ключ в этот файл.","system");
+
+  else if(page==="progress") {
+    const total=subjects.reduce((n,s)=>n+s.lessons.length,0);
+    app.innerHTML=`
+      <div class="section-head"><div><div class="eyebrow">Статистика</div><h2>Твой прогресс</h2></div><button class="ghost" data-reset>Сбросить прогресс</button></div>
+      <div class="grid">
+        <div class="card"><div class="eyebrow">УРОКИ</div><h2>${progress.done.length} / ${total}</h2><div class="progress-track"><span style="width:${progress.done.length/total*100}%"></span></div></div>
+        <div class="card"><div class="eyebrow">ЛУЧШИЙ РЕЗУЛЬТАТ</div><h2>${progress.best}%</h2><p>В практических заданиях</p></div>
+        <div class="card"><div class="eyebrow">ПОПЫТКИ</div><h2>${progress.attempts}</h2><p>Завершённых проверок</p></div>
+        <div class="card"><div class="eyebrow">ОСТАЛОСЬ</div><h2>${total-progress.done.length}</h2><p>Уроков к изучению</p></div>
+      </div>
+      <div class="section-head"><h2>По предметам</h2></div>
+      <div class="panel">${subjects.map(s=>{
+        const n=s.lessons.filter((l,i)=>progress.done.includes(lessonKey(s.id,i))).length;
+        return `<div style="padding:12px 0;border-bottom:1px solid var(--line)">
+          <div style="display:flex;justify-content:space-between"><strong>${s.icon} ${s.name}</strong><span class="muted">${n}/${s.lessons.length}</span></div>
+          <div class="progress-track" style="margin-top:8px"><span style="width:${n/s.lessons.length*100}%"></span></div>
+        </div>`;
+      }).join("")}</div>`;
+  }
+
+  else {
+    app.innerHTML=`
+      <div class="panel" style="max-width:800px;margin:auto">
+        <div class="eyebrow">О ПРОЕКТЕ</div>
+        <h2>MARK SCIENCE</h2>
+        <p class="muted">Учебная платформа для школьников: краткая теория, примеры и проверка знаний по восьми предметам.</p>
+        <h3>Конфиденциальность и безопасность</h3>
+        <ul class="muted">
+          <li>Нет регистрации и сбора личных данных.</li>
+          <li>Нет сторонних библиотек и внешних скриптов.</li>
+          <li>Прогресс хранится локально в браузере.</li>
+          <li>Сайт не отправляет ответы на сервер.</li>
+        </ul>
+        <p class="muted">Для синхронизации прогресса между устройствами или аккаунтов понадобится отдельный сервер.</p>
+      </div>`;
+  }
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if(!b) return;
+
+  if(b.dataset.page) { setPage(b.dataset.page); return; }
+
+  if(b.dataset.subject) {
+    currentSubject=b.dataset.subject;
+    currentLesson=0;
+    setPage("subject");
+    return;
+  }
+
+  if(b.dataset.lesson!==undefined) {
+    currentLesson=Number(b.dataset.lesson);
+    render();
+    return;
+  }
+
+  if(b.dataset.complete!==undefined) {
+    const k=lessonKey(currentSubject,Number(b.dataset.complete));
+    if(!progress.done.includes(k)) progress.done.push(k);
+    save(); render(); return;
+  }
+
+  if(b.hasAttribute("data-next")) {
+    currentLesson=Math.min(subject(currentSubject).lessons.length-1,currentLesson+1);
+    render(); return;
+  }
+
+  if(b.dataset.answer!==undefined) {
+    selected=Number(b.dataset.answer);
+    render(); return;
+  }
+
+  if(b.hasAttribute("data-check")) {
+    const q=questions[quizIndex];
+    const f=document.getElementById("feedback");
+    if(selected===null) {
+      f.innerHTML='<div class="feedback bad">Сначала выбери вариант ответа.</div>';
       return;
     }
-    const waiting=document.createElement("div");waiting.className="bubble system";waiting.textContent="MARK AI готовит ответ…";$("#chatBody").appendChild(waiting);
-    try{
-      const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});
-      const data=await response.json();waiting.remove();
-      if(!response.ok)throw new Error(data.error||"Сервис временно недоступен.");
-      addBubble(data.reply||"Сервис вернул пустой ответ.","system");
-    }catch(err){waiting.remove();addBubble("Не удалось получить ответ. Проверь подключение и адрес сервера. Подробности: "+err.message,"system");}
-  });
+    const ok=selected===q.c;
+    answers[quizIndex]=ok;
+    f.innerHTML=ok
+      ? `<div class="feedback good">Верно! ${q.e}</div>`
+      : `<div class="feedback bad">Пока неверно. ${q.e}</div>`;
+    return;
+  }
+
+  if(b.hasAttribute("data-nextq")) {
+    if(quizIndex<questions.length-1) {
+      quizIndex++; selected=null; render();
+    } else {
+      const score=Math.round(answers.filter(Boolean).length/questions.length*100);
+      progress.best=Math.max(progress.best,score);
+      progress.attempts++;
+      save();
+      document.getElementById("app").innerHTML=`
+        <div class="panel" style="max-width:650px;margin:auto;text-align:center">
+          <div class="eyebrow">РЕЗУЛЬТАТ</div><h2>Практика завершена</h2>
+          <div style="font-size:54px;color:var(--lime);font-weight:900">${score}%</div>
+          <p class="muted">${answers.filter(Boolean).length} правильных ответов из ${questions.length}.</p>
+          <button class="primary" data-restart>Пройти ещё раз</button>
+          <button class="ghost" data-page="progress">Мой прогресс</button>
+        </div>`;
+    }
+    return;
+  }
+
+  if(b.hasAttribute("data-prev")) {
+    quizIndex=Math.max(0,quizIndex-1); selected=null; render(); return;
+  }
+
+  if(b.hasAttribute("data-restart")) {
+    quizIndex=0; selected=null; answers=[]; render(); return;
+  }
+
+  if(b.hasAttribute("data-reset")) {
+    if(confirm("Точно сбросить весь сохранённый прогресс?")) {
+      progress={done:[],best:0,attempts:0}; save(); render();
+    }
+  }
+});
+
+render();
 </script>
 </body>
 </html>
+
